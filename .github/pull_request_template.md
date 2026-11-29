@@ -9,6 +9,4 @@
 ## Checklist
 
 - [ ] Follows the rules in AGENTS.md
-- [ ] `CHANGELOG.md` entry under `[Unreleased]`, or not user-facing
-- [ ] `flow-map.md` updated if the flow changed
-- [ ] `python3 scripts/validate.py` and `python3 -m unittest discover -s tests` pass
+- [ ] The [pre-PR checklist](https://github.com/Gamebreack/Janus/blob/main/CONTRIBUTING.md#before-you-open-a-pull-request) is done
