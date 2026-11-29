@@ -2,7 +2,11 @@
 
 ## Supported versions
 
-Nothing is released yet. Once a release exists, only the latest minor release receives fixes.
+| Version | Supported |
+|---|---|
+| 0.1.x | yes |
+
+Only the latest minor release receives fixes.
 
 ## Reporting a vulnerability
 

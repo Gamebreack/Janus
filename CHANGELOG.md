@@ -4,13 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Added
-- Repository scaffold.
-- The `session-modes` skill: session mode (interactive or autonomous), ask versus continue with an operator queue, and how to present choices.
-- Validator content check `sections`: the four sections stay in order and the operator-queue entry keeps its fields, with tests that prove it fails.
+## [0.1.0] - 2026-11-29
 
-### Changed
-- README links to the skill instead of copying its rules.
-- The skill says to remove resolved operator-queue entries, so the queue stays short.
-- The `sections` check reads the queue fields from the fenced entry template only.
-- `flow-map.md` stamp points at the commit that contains the skill.
+First release.
+
+### Added
+- **The `session-modes` skill:** decides whether a session is interactive or autonomous, when to ask the operator versus keep working through an operator queue (kept short by removing resolved entries), and how to present design or scope choices (three options, or build two and compare).
+- **Validator content check `sections`:** the skill's four sections stay in order, and the operator-queue entry template keeps its fields.
+- **Repository tooling:** standard-library validator (frontmatter, links and the content check) with tests, pre-commit and push hooks (secret scan, `.env` and home-path guards, doc line limits), and a SHA-pinned CI workflow.
+- **Docs:** README with a diagram and a sample, `flow-map.md`, CONTRIBUTING, SECURITY, the MIT LICENSE, and issue and pull request templates.
+
+[Unreleased]: https://github.com/Gamebreack/Janus/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Gamebreack/Janus/releases/tag/v0.1.0
