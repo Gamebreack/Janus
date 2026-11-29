@@ -123,4 +123,4 @@ sequenceDiagram
 
 When the flow changes, the map changes in the same PR.
 
-Updated 2026-11-29 · Janus main 59816c6
+Updated 2026-11-29 · Janus feat/rename-skill-janus 089e47e
