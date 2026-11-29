@@ -67,3 +67,13 @@ class ContentTests(unittest.TestCase):
     def test_missing_template_fails(self):
         self.edit(SKILL, "```markdown", "```text")
         self.assertReports(validate.check_sections, "fenced operator-queue entry template")
+
+    def test_field_in_section_prose_outside_template_fails(self):
+        self.edit(SKILL, "  - **Blocked:**", "  - Blocked:")
+        self.edit(SKILL, "- Keep the queue short", "- Mention **Blocked:** here.\n- Keep the queue short")
+        self.assertReports(validate.check_sections, "lacks **Blocked:**")
+
+    def test_missing_heading_reports_once(self):
+        self.edit(SKILL, "## 3. Autonomous mode", "## Autonomous")
+        errors = self.errors(validate.check_sections)
+        self.assertFalse(any("fenced" in e for e in errors), errors)

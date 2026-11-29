@@ -158,7 +158,7 @@ def check_sections(root: Path) -> list[str]:
     section = text[positions[2]:positions[3]] if found == sorted(found) and len(found) == 4 else ""
     block = re.search(r"```markdown\n(.*?)```", section, re.S)
     template = block.group(1) if block else ""
-    if not template:
+    if section and not template:
         errors.append(f"{SKILL}: autonomous section lacks the fenced operator-queue entry template")
     for field in QUEUE_FIELDS:
         if template and field not in template:
