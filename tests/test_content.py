@@ -58,3 +58,12 @@ class ContentTests(unittest.TestCase):
     def test_demoted_heading_fails(self):
         self.edit(SKILL, "## 2. Interactive mode", "### 2. Interactive mode")
         self.assertReports(validate.check_sections, "missing heading")
+
+    def test_field_only_in_prose_fails(self):
+        self.edit(SKILL, "  - **Blocked:**", "  - Blocked:")
+        self.edit(SKILL, "## What this skill is not", "## What this skill is not\n\nMention **Blocked:** here.")
+        self.assertReports(validate.check_sections, "lacks **Blocked:**")
+
+    def test_missing_template_fails(self):
+        self.edit(SKILL, "```markdown", "```text")
+        self.assertReports(validate.check_sections, "fenced operator-queue entry template")

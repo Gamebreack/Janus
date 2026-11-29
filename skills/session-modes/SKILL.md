@@ -39,6 +39,7 @@ Work in one of two modes. The mode decides whether you wait for the operator or 
   - **Blocked:** the work waiting on it (and what continues meanwhile)
   ```
 
+- Keep the queue short: remove an entry once the operator has answered it and the answer is acted on.
 - Keep reports short so they do not compete with the operator's focused session. Do not start conversations.
 - Authority limits still apply. Anything irreversible, outward-facing, or beyond the granted scope goes to the queue instead of being done.
 
