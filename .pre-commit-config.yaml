@@ -38,7 +38,7 @@ repos:
         stages: [pre-commit]
 
       - id: validate
-        name: validator (session-modes frontmatter, links)
+        name: validator (session-modes frontmatter, links, sections)
         entry: python3 scripts/validate.py
         language: system
         pass_filenames: false
