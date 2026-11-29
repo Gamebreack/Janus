@@ -40,7 +40,7 @@ flowchart LR
     I["<b>Interactive</b><br/>plan, wait for approval"]
     A["<b>Autonomous</b><br/>keep delivering"]
     C1["<b>Three options</b><br/>operator picks"]
-    AC["<b>Agent decides</b><br/>technical choices"]
+    AC["<b>Agent decides</b><br/>or queues it"]
     C2["<b>Build two, compare</b><br/>real results"]
     Q2["<b>Operator queue</b><br/>file of open items"]
 
