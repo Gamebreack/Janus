@@ -5,8 +5,10 @@ labels: ""
 ---
 
 **Problem**
+<!-- What gets in the way, and for whom? -->
 
 **Proposed change**
+<!-- What would you change? Say what you tried, if anything. -->
 
 ---
 

@@ -1,42 +1,95 @@
 # Contributing
 
-## How to propose a change
+Thanks for helping. This guide takes you from a clone to a pull request. The [rules in AGENTS.md](AGENTS.md) apply to every change and are not repeated here.
 
-1. For anything beyond a small fix, open an issue first and describe the problem.
-2. Then open a pull request against `main`. Every change lands through a pull request.
+## Where to go
 
-## Branches
+| You want to… | Go to |
+|---|---|
+| Report a bug | [Bug issue](.github/ISSUE_TEMPLATE/bug.md) |
+| Suggest an improvement | [Idea issue](.github/ISSUE_TEMPLATE/idea.md) |
+| Report a security problem | [SECURITY.md](SECURITY.md), privately, never as a public issue |
+| See what changed | [CHANGELOG.md](CHANGELOG.md) |
 
-Work happens on feature branches, which stay local. They merge into a single development branch (`dev`); only `dev` is pushed and opened as a pull request against `main`. Branch protection is not available for this repository, so the model relies on discipline.
+## Quick start
 
-## Rules a change must keep
+| Step | Command or action |
+|---|---|
+| 1. Get the code | `git clone https://github.com/Gamebreack/Janus.git` (outside contributors: fork first) |
+| 2. Install the hooks (once per clone) | `pre-commit install` (needs [pre-commit](https://pre-commit.com)) |
+| 3. Make the change | on a feature branch |
+| 4. Run the checks | `python3 scripts/validate.py` and `python3 -m unittest discover -s tests` (Python 3.9 or later) |
+| 5. Propose it | for anything beyond a small fix, open an issue first; then open a pull request against `main` (maintainers from `dev`, contributors from their fork) |
 
-Every change keeps the rules in [AGENTS.md](AGENTS.md). They are not repeated here.
+## How a change flows
 
-## Testing a change
+The diagram shows the maintainer path. Solid lines are every change; the dashed box is a release. Branch protection is not available for this repository, so the flow relies on discipline.
 
-Both checks must pass before merge; CI runs them on every push and pull request:
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","primaryTextColor":"#1b221e","lineColor":"#8a968f","clusterBkg":"transparent","clusterBorder":"#b7c0ba","titleColor":"#5d6962","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":22,"rankSpacing":30,"padding":14,"htmlLabels":true}}}%%
+flowchart LR
+    F["<b>Feature branch</b><br/>local only"]
+    H["<b>Commit hooks</b><br/>secrets, limits, validator"]
+    D["<b>dev</b><br/>the one pushed branch"]
+    P["<b>Pull request</b><br/>CI + review"]
+    M["<b>main</b>"]
+    R["<b>Release</b><br/>tag + GitHub release"]
 
-```bash
-python3 scripts/validate.py
-python3 -m unittest discover -s tests
+    F --> H
+    H -->|"merge"| D
+    D -->|"push hook, PR"| P
+    P -->|"merge"| M
+    %% 4: optional
+    M -.->|"when releasing"| R
+
+    classDef p1 fill:#dbe8f6,stroke:#4a7fb5,color:#1b221e
+    classDef p2 fill:#fbefd2,stroke:#c3962c,color:#1b221e
+    classDef p3 fill:#d8eee2,stroke:#3f8f68,color:#1b221e
+    classDef side fill:#f5f6f5,stroke:#a9b4ad,color:#5d6962,stroke-dasharray:4 3
+    class F,H p1
+    class D,P p2
+    class M p3
+    class R side
+    linkStyle 4 stroke:#8a968f,stroke-width:1.5px,stroke-dasharray:2 3
 ```
 
-`validate.py` needs Python 3.9 or later.
+**Branches:** maintainers work on feature branches, which stay local, and merge them into the single development branch (`dev`). Only `dev` is pushed, and maintainers open the pull request from `dev` against `main`. Contributors without push access fork the repository, branch, and open the pull request from their fork against `main`.
 
-## Git hooks
+## Before you open a pull request
 
-This repo uses [pre-commit](https://pre-commit.com), which must be installed; then run `pre-commit install` once per clone; it installs both the commit and the push hooks. The commit hooks scan for secrets, reject `.env` files and a root `CONTEXT.md` (local planning stays local), fix whitespace and YAML hygiene, enforce the line limits, reject absolute home paths, and run the validator. The push hook (`scripts/hooks/pre_push.sh`) rejects tracked `.env` files, a root `CONTEXT.md` and absolute home paths across all tracked files and in the commits of the pushed branch (pre-commit passes one range per push), then re-runs the line limits, the validator and the tests. Run the commit hooks on everything with `pre-commit run --all-files`, and never bypass them with `--no-verify`.
+- [ ] `python3 scripts/validate.py` passes
+- [ ] `python3 -m unittest discover -s tests` passes
+- [ ] `pre-commit run --all-files` passes (never bypass hooks with `--no-verify`)
+- [ ] `CHANGELOG.md` has an entry under `[Unreleased]`, or the change is not user-facing
+- [ ] `flow-map.md` is updated if the flow changed
+
+## What the hooks check
+
+Hooks run on commit and on push. Fix what they report.
+
+| Hook | When | What it does |
+|---|---|---|
+| Secret scan (gitleaks) | commit | blocks credentials and tokens |
+| `.env` and `CONTEXT.md` guards | commit | keeps environment files and local planning out of git |
+| Hygiene | commit | trailing whitespace, end of file, YAML, merge markers, large files |
+| Line limits | commit | doc line limits (see AGENTS.md) |
+| Portability guard | commit | no absolute home paths |
+| Validator | commit | frontmatter, links and the skill's content check |
+| `scripts/hooks/pre_push.sh` | push | checks the checkout and the pushed commits for `.env` files, a root `CONTEXT.md` and home paths, then runs the line limits, the validator and the tests |
 
 ## Versioning
 
-Versions are SemVer tags only, applied to the skill's behavior:
+Versions are SemVer tags only (for example `v0.1.0`), applied to the skill's behavior:
 
-- **Patch:** wording and fixes that do not change what the skill asks of an agent.
-- **Minor:** new or changed behavior or rules.
-- **Major:** a breaking change to what the skill asks of an agent.
+| Bump | When |
+|---|---|
+| Patch | wording and fixes that do not change what the skill asks of an agent |
+| Minor | new or changed behavior or rules |
+| Major | a breaking change to what the skill asks of an agent |
 
 ## Releasing
+
+For maintainers. Work through the steps in order; each one gates the next.
 
 1. In a pull request, move the `[Unreleased]` entries in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD` and update the compare links.
 2. Run pre-release verification on that pull request while it is up to date with `main`: a fresh verifier run plus an independent review panel (for example the `verify` skill). Merge only with no open BLOCKER or SHOULD-FIX finding. If anything else lands on the pull request or on `main` afterwards, run it again.
