@@ -68,7 +68,7 @@ flowchart LR
 The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Copy `skills/session-modes/` into the skills folder your host discovers skills from, or give `SKILL.md` to an agent directly.
 
 ```bash
-git clone https://github.com/Gamebreack/Janus.git
+git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Janus.git
 # then copy or symlink Janus/skills/session-modes into your host's skills directory
 ```
 
