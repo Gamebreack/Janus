@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/github/license/Gamebreack/Janus)](LICENSE)
 [![Validate](https://github.com/Gamebreack/Janus/actions/workflows/validate.yml/badge.svg)](https://github.com/Gamebreack/Janus/actions/workflows/validate.yml)
 
-Janus holds `session-modes`, an optional Agent Skill for two familiar failures: the agent that keeps interrupting you, and the agent that runs off without asking. It has the agent work in one of two modes. In interactive mode it plans, waits and asks one question at a time. In autonomous mode it keeps going and leaves anything that needs you in a short queue. That lets you focus on one session while others deliver unattended.
+Janus holds `janus`, an optional Agent Skill for two familiar failures: the agent that keeps interrupting you, and the agent that runs off without asking. It has the agent work in one of two modes. In interactive mode it plans, waits and asks one question at a time. In autonomous mode it keeps going and leaves anything that needs you in a short queue. That lets you focus on one session while others deliver unattended.
 
-> **Status:** v0.1.0 is the first release. See [CHANGELOG.md](CHANGELOG.md).
+> **Status:** v0.2.0 is the current release. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What you get
 
@@ -19,7 +19,7 @@ Janus holds `session-modes`, an optional Agent Skill for two familiar failures: 
 
 ## What an entry looks like
 
-A sample operator-queue entry, as an unattended session might leave it. The content is invented; the exact format lives in the skill, under [Autonomous mode](skills/session-modes/SKILL.md#3-autonomous-mode).
+A sample operator-queue entry, as an unattended session might leave it. The content is invented; the exact format lives in the skill, under [Autonomous mode](skills/janus/SKILL.md#3-autonomous-mode).
 
 ```markdown
 ### Choose the report layout — 2026-01-15
@@ -31,7 +31,7 @@ A sample operator-queue entry, as an unattended session might leave it. The cont
 
 ## How it works
 
-The agent first works out which mode it is in, then handles questions and choices accordingly. Full flow, checked against the skill: [flow-map.md](flow-map.md). Exact behavior: [SKILL.md](skills/session-modes/SKILL.md).
+The agent first works out which mode it is in, then handles questions and choices accordingly. Full flow, checked against the skill: [flow-map.md](flow-map.md). Exact behavior: [SKILL.md](skills/janus/SKILL.md).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","primaryTextColor":"#1b221e","lineColor":"#8a968f","clusterBkg":"transparent","clusterBorder":"#b7c0ba","titleColor":"#5d6962","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":22,"rankSpacing":30,"padding":14,"htmlLabels":true}}}%%
@@ -65,11 +65,11 @@ flowchart LR
 
 ## Install
 
-The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Copy `skills/session-modes/` into the skills folder your host discovers skills from, or give `SKILL.md` to an agent directly.
+The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Copy `skills/janus/` into the skills folder your host discovers skills from, or give `SKILL.md` to an agent directly.
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Janus.git
-# then copy or symlink Janus/skills/session-modes into your host's skills directory
+git clone --branch v0.2.0 --depth 1 https://github.com/Gamebreack/Janus.git
+# then copy or symlink Janus/skills/janus into your host's skills directory
 ```
 
 ### With MAO
@@ -78,13 +78,13 @@ git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Janus.git
 
 ## Works well with
 
-It pairs with the optional `progress-display` ([Abacus](https://github.com/Gamebreack/Abacus)) and `item-report` ([Herald](https://github.com/Gamebreack/Herald)) skills, and with [Chimera](https://github.com/Gamebreack/Chimera) for building two approaches and synthesizing them. None of them is required.
+It pairs with the optional `abacus` ([Abacus](https://github.com/Gamebreack/Abacus)) and `herald` ([Herald](https://github.com/Gamebreack/Herald)) skills, and with [Chimera](https://github.com/Gamebreack/Chimera) for building two approaches and synthesizing them. None of them is required.
 
 ## Repository layout
 
 | Path | What |
 |---|---|
-| `skills/session-modes/SKILL.md` | the skill |
+| `skills/janus/SKILL.md` | the skill |
 | `scripts/validate.py`, `tests/` | standard-library validator and its tests |
 | `flow-map.md` | the flow, three diagrams |
 
