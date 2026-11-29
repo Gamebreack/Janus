@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Changed
+- **Breaking:** the skill is renamed from `session-modes` to `janus` to match the repository (folder `skills/janus/`, invoked as `/janus`). Reinstall or relink it under the new name.
+
 ## [0.1.0] - 2026-11-29
 
 First release.
@@ -14,5 +19,6 @@ First release.
 - **Repository tooling:** standard-library validator (frontmatter, links, content check) with tests; pre-commit and push hooks (secret scan, `.env` and home-path guards, doc line limits); a SHA-pinned CI workflow.
 - **Docs:** README with a diagram and a sample entry, `flow-map.md`, CONTRIBUTING and SECURITY, the MIT LICENSE, and issue and pull request templates.
 
-[Unreleased]: https://github.com/Gamebreack/Janus/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Gamebreack/Janus/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Gamebreack/Janus/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Gamebreack/Janus/releases/tag/v0.1.0

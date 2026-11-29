@@ -14,7 +14,8 @@ Only the latest minor release gets fixes.
 
 | Version | Supported |
 |---|---|
-| 0.1.x | yes |
+| 0.2.x | yes |
+| < 0.2 | no |
 
 ## How to report
 
@@ -31,7 +32,7 @@ Only the latest minor release gets fixes.
 
 ## What counts
 
-Janus (the `session-modes` skill) is instructions, not code. It runs only through the agent and harness that load it, so a security issue is wording that leads a compliant agent to an unsafe action.
+Janus (the `janus` skill) is instructions, not code. It runs only through the agent and harness that load it, so a security issue is wording that leads a compliant agent to an unsafe action.
 
 | Counts: report privately | Does not count: use the normal channel |
 |---|---|

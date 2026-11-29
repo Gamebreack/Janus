@@ -1,5 +1,5 @@
 ---
-name: session-modes
+name: janus
 description: "Decides which session mode the agent is in (interactive or autonomous), when to ask the operator versus keep working through an operator queue, and how to present design or scope choices. Load at the start of a session, when deciding whether to ask or keep working, or before presenting a design or scope choice."
 ---
 

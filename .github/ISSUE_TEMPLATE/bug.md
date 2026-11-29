@@ -1,6 +1,6 @@
 ---
 name: Bug
-about: The session-modes skill or validator did not work as documented
+about: The janus skill or validator did not work as documented
 labels: ""
 ---
 
