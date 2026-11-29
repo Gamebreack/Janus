@@ -5,6 +5,7 @@ Checks:
   frontmatter  SKILL.md has a name equal to its folder and a description; values are strict YAML
                (a plain scalar may not contain ": " or start with an indicator character).
   links        every relative Markdown link in tracked files resolves.
+  sections     the skill keeps its four sections in order and the queue-entry fields.
 
 Usage: python3 scripts/validate.py [--root PATH]
 Exit status is 0 when every check passes, 1 otherwise.
@@ -133,10 +134,37 @@ def check_links(root: Path) -> list[str]:
                 errors.append(f"{rel}: broken link {target}")
     return errors
 
+REQUIRED_HEADINGS = [
+    "## 1. Determine the mode",
+    "## 2. Interactive mode",
+    "## 3. Autonomous mode",
+    "## 4. Present choices",
+]
+QUEUE_FIELDS = ["**Needed:**", "**Why:**", "**Options:**", "**Blocked:**"]
+
+
+def check_sections(root: Path) -> list[str]:
+    """The skill keeps its four sections in order and the operator-queue entry fields."""
+    text = read(root, SKILL)
+    errors = []
+    positions = [m.start() if (m := re.search("^" + re.escape(h) + "$", text, re.M)) else -1
+                 for h in REQUIRED_HEADINGS]
+    for heading, pos in zip(REQUIRED_HEADINGS, positions):
+        if pos < 0:
+            errors.append(f"{SKILL}: missing heading {heading!r}")
+    found = [p for p in positions if p >= 0]
+    if found != sorted(found):
+        errors.append(f"{SKILL}: sections are out of order")
+    for field in QUEUE_FIELDS:
+        if field not in text:
+            errors.append(f"{SKILL}: operator-queue entry lacks {field}")
+    return errors
+
 
 CHECKS = [
     ("frontmatter", check_frontmatter),
     ("links", check_links),
+    ("sections", check_sections),
 ]
 
 
