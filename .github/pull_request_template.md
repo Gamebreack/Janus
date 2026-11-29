@@ -9,4 +9,4 @@
 ## Checklist
 
 - [ ] Follows the rules in AGENTS.md
-- [ ] The pre-PR checklist in CONTRIBUTING.md is done
+- [ ] The [pre-PR checklist](https://github.com/Gamebreack/Janus/blob/main/CONTRIBUTING.md#before-you-open-a-pull-request) is done

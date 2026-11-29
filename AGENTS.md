@@ -15,12 +15,7 @@ This repo holds the `session-modes` Agent Skill (which session mode the agent is
 
 ## Required checks
 
-These must pass before merge and before release:
-
-```bash
-python3 scripts/validate.py
-python3 -m unittest discover -s tests
-```
+The commands are in [CONTRIBUTING.md](CONTRIBUTING.md#required-checks); they must pass before merge and release.
 
 ## Planning
 
