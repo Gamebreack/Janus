@@ -6,7 +6,7 @@
 
 Janus holds `session-modes`, an optional Agent Skill for two familiar failures: the agent that keeps interrupting you, and the agent that runs off without asking. It has the agent work in one of two modes. In interactive mode it plans, waits and asks one question at a time. In autonomous mode it keeps going and leaves anything that needs you in a short queue. That lets you focus on one session while others deliver unattended.
 
-> **Status:** v0.1.0 is the first release.
+> **Status:** v0.1.0 is the first release. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What you get
 
@@ -16,6 +16,18 @@ Janus holds `session-modes`, an optional Agent Skill for two familiar failures: 
 - **Easy-to-judge choices**: design and scope decisions arrive as clear options with a recommendation, not open-ended questions.
 - **No new authority**: the skill changes how the agent works with you, never what it is allowed to do.
 - **Portable**: plain Markdown instructions. No runner, no required host, model or service.
+
+## What an entry looks like
+
+A sample operator-queue entry, as an unattended session might leave it. The content is invented; the exact format lives in the skill, under [Autonomous mode](skills/session-modes/SKILL.md#3-autonomous-mode).
+
+```markdown
+### Choose the report layout — 2026-01-15
+- **Needed:** pick how the weekly report is grouped
+- **Why:** the export step depends on the layout
+- **Options:** by team (simple, hides cross-team work); by project (clearer, needs a project field) — recommended
+- **Blocked:** export formatting (tests and data loading continue meanwhile)
+```
 
 ## How it works
 
@@ -27,40 +39,28 @@ flowchart LR
     M["<b>Determine mode</b><br/>signals, or ask once"]
     I["<b>Interactive</b><br/>plan, wait for approval"]
     A["<b>Autonomous</b><br/>keep delivering"]
-    Q1["<b>One question</b><br/>at a time"]
-    Q2["<b>Operator queue</b><br/>file of open items"]
-    C1["<b>Three options</b><br/>with a recommendation"]
+    C1["<b>Three options</b><br/>operator picks"]
+    AC["<b>Agent decides</b><br/>technical choices"]
     C2["<b>Build two, compare</b><br/>real results"]
+    Q2["<b>Operator queue</b><br/>file of open items"]
 
     M --> I
     M --> A
-    I --> Q1
-    A --> Q2
-    Q1 --> C1
-    Q2 --> C2
-    Q1 -.-> C2
+    I -->|"design or scope"| C1
+    A --> AC
+    AC -->|"approaches differ"| C2
+    AC -->|"design or scope"| Q2
+    C1 -.->|"offer, if cheap to build"| C2
 
     classDef p1 fill:#dbe8f6,stroke:#4a7fb5,color:#1b221e
     classDef p2 fill:#fbefd2,stroke:#c3962c,color:#1b221e
     classDef p3 fill:#d8eee2,stroke:#3f8f68,color:#1b221e
     classDef p4 fill:#e7def4,stroke:#7a5aa6,color:#1b221e
     class M p1
-    class I,Q1 p2
-    class A,Q2 p3
-    class C1,C2 p4
+    class I,C1 p2
+    class A,AC,Q2 p3
+    class C2 p4
     linkStyle 6 stroke:#8a968f,stroke-width:1.5px,stroke-dasharray:2 3
-```
-
-## Example
-
-A sample operator-queue entry, as an unattended session might leave it. The content is invented; the exact format lives in the skill, under [Autonomous mode](skills/session-modes/SKILL.md#3-autonomous-mode).
-
-```markdown
-### Choose the report layout — 2026-01-15
-- **Needed:** pick how the weekly report is grouped
-- **Why:** the export step depends on the layout
-- **Options:** by team (simple, hides cross-team work); by project (clearer, needs a project field) — recommended
-- **Blocked:** export formatting (tests and data loading continue meanwhile)
 ```
 
 ## Install
