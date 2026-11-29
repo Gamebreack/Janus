@@ -67,9 +67,9 @@ flowchart LR
 ## Before you open a pull request
 
 - [ ] All [required checks](#required-checks) pass
-- [ ] `pre-commit run --all-files` passes (never bypass hooks with `--no-verify`)
+- [ ] `pre-commit run --all-files` passes, without bypassing hooks ([hard rules](AGENTS.md#hard-rules))
 - [ ] `CHANGELOG.md` has an entry under `[Unreleased]`, or the change is not user-facing
-- [ ] `flow-map.md` is updated if the flow changed
+- [ ] The [hard rules in AGENTS.md](AGENTS.md#hard-rules) hold (including the flow-map rule)
 
 ## What the hooks check
 
