@@ -6,11 +6,7 @@ Janus holds `session-modes`, an optional Agent Skill: it says which session mode
 
 ## What it does
 
-- **Session mode:** interactive (the operator is following the session) or autonomous (the operator is mostly elsewhere).
-- **Ask versus continue:** interactive sessions plan, report and wait for approval; autonomous sessions keep working and put anything needing the operator in an operator queue.
-- **Presenting choices:** three options with a recommendation, or build two and compare them (with Chimera or an A/B test).
-
-The path through these parts is drawn in [flow-map.md](flow-map.md).
+It covers three things: which session mode the agent is in (interactive or autonomous), when to ask the operator versus keep working through an operator queue, and how to present design or scope choices. The rules live in one place, [`skills/session-modes/SKILL.md`](skills/session-modes/SKILL.md); the path through them is drawn in [flow-map.md](flow-map.md).
 
 ## Install
 

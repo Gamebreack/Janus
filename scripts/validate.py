@@ -5,7 +5,7 @@ Checks:
   frontmatter  SKILL.md has a name equal to its folder and a description; values are strict YAML
                (a plain scalar may not contain ": " or start with an indicator character).
   links        every relative Markdown link in tracked files resolves.
-  sections     the skill keeps its four sections in order and the queue-entry fields.
+  sections     the skill keeps its four sections in order and the queue-entry template fields.
 
 Usage: python3 scripts/validate.py [--root PATH]
 Exit status is 0 when every check passes, 1 otherwise.
@@ -155,8 +155,13 @@ def check_sections(root: Path) -> list[str]:
     found = [p for p in positions if p >= 0]
     if found != sorted(found):
         errors.append(f"{SKILL}: sections are out of order")
+    section = text[positions[2]:positions[3]] if found == sorted(found) and len(found) == 4 else ""
+    block = re.search(r"```markdown\n(.*?)```", section, re.S)
+    template = block.group(1) if block else ""
+    if not template:
+        errors.append(f"{SKILL}: autonomous section lacks the fenced operator-queue entry template")
     for field in QUEUE_FIELDS:
-        if field not in text:
+        if template and field not in template:
             errors.append(f"{SKILL}: operator-queue entry lacks {field}")
     return errors
 
