@@ -6,8 +6,8 @@ Thanks for helping. This guide takes you from a clone to a pull request. The [ru
 
 | You want to… | Go to |
 |---|---|
-| Report a bug | [Bug issue](.github/ISSUE_TEMPLATE/bug.md) |
-| Suggest an improvement | [Idea issue](.github/ISSUE_TEMPLATE/idea.md) |
+| Report a bug | [Bug issue](https://github.com/Gamebreack/Janus/issues/new?template=bug.md) |
+| Suggest an improvement | [Idea issue](https://github.com/Gamebreack/Janus/issues/new?template=idea.md) |
 | Report a security problem | [SECURITY.md](SECURITY.md), privately, never as a public issue |
 | See what changed | [CHANGELOG.md](CHANGELOG.md) |
 
@@ -15,11 +15,20 @@ Thanks for helping. This guide takes you from a clone to a pull request. The [ru
 
 | Step | Command or action |
 |---|---|
-| 1. Get the code | `git clone https://github.com/Gamebreack/Janus.git` (outside contributors: fork first) |
-| 2. Install the hooks (once per clone) | `pre-commit install` (needs [pre-commit](https://pre-commit.com)) |
+| 1. Get the code | Maintainers: `git clone https://github.com/Gamebreack/Janus.git`. Outside contributors: fork first, then `git clone https://github.com/<your-account>/Janus.git` |
+| 2. Install the hooks (once per clone) | `cd Janus`, then `pre-commit install` (needs [pre-commit](https://pre-commit.com)) |
 | 3. Make the change | on a feature branch |
-| 4. Run the checks | `python3 scripts/validate.py` and `python3 -m unittest discover -s tests` (Python 3.9 or later) |
+| 4. Run the checks | the [required checks](#required-checks) |
 | 5. Propose it | for anything beyond a small fix, open an issue first; then open a pull request against `main` (maintainers from `dev`, contributors from their fork) |
+
+## Required checks
+
+CI runs these two commands. They must pass before merge and before release. Python 3.9 or later.
+
+```bash
+python3 scripts/validate.py
+python3 -m unittest discover -s tests
+```
 
 ## How a change flows
 
@@ -53,12 +62,11 @@ flowchart LR
     linkStyle 4 stroke:#8a968f,stroke-width:1.5px,stroke-dasharray:2 3
 ```
 
-**Branches:** maintainers work on feature branches, which stay local, and merge them into the single development branch (`dev`). Only `dev` is pushed, and maintainers open the pull request from `dev` against `main`. Contributors without push access fork the repository, branch, and open the pull request from their fork against `main`.
+**Branches:** the branch rule is in [AGENTS.md](AGENTS.md#hard-rules).
 
 ## Before you open a pull request
 
-- [ ] `python3 scripts/validate.py` passes
-- [ ] `python3 -m unittest discover -s tests` passes
+- [ ] All [required checks](#required-checks) pass
 - [ ] `pre-commit run --all-files` passes (never bypass hooks with `--no-verify`)
 - [ ] `CHANGELOG.md` has an entry under `[Unreleased]`, or the change is not user-facing
 - [ ] `flow-map.md` is updated if the flow changed
