@@ -1,6 +1,6 @@
 # Janus — repo rules
 
-This repo holds the `session-modes` Agent Skill (which session mode the agent is in, when to ask versus keep working, and how to present choices) and a standard-library validator for it. The skill is written but not released yet.
+This repo holds the `session-modes` Agent Skill (which session mode the agent is in, when to ask versus keep working, and how to present choices) and a standard-library validator for it. First release: v0.1.0.
 
 ## Hard rules
 
